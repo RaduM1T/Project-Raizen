@@ -14,7 +14,7 @@ export function PopoverContent({ className, children, ...props }: PopoverContent
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         className={cn(
-          'z-50 rounded-md border border-[--color-border] bg-[--color-bg-surface] p-3 shadow-lg',
+          'z-50 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-3 shadow-lg',
           'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
           className
         )}

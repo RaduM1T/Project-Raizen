@@ -37,7 +37,7 @@ export function SelectContent({ className, children, ...props }: SelectContentPr
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
         className={cn(
-          'z-50 min-w-[8rem] overflow-hidden rounded-md border border-[--color-border] bg-[--color-bg-surface] shadow-lg',
+          'z-50 min-w-[8rem] overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)] shadow-lg',
           className
         )}
         position="popper"
