@@ -1,35 +1,28 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
+import { AppShell } from '@/components/layout/AppShell';
+import { DashboardPage } from '@/pages/DashboardPage';
+import { BacklogPage } from '@/pages/BacklogPage';
+import { BoardPage } from '@/pages/BoardPage';
+import { SprintPage } from '@/pages/SprintPage';
+import { ReportsPage } from '@/pages/ReportsPage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
 
-function App() {
-  const [count, setCount] = useState(0)
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <AppShell />,
+    children: [
+      { index: true, element: <Navigate to="/dashboard" replace /> },
+      { path: 'dashboard', element: <DashboardPage /> },
+      { path: 'backlog',   element: <BacklogPage /> },
+      { path: 'board',     element: <BoardPage /> },
+      { path: 'sprints',   element: <SprintPage /> },
+      { path: 'reports',   element: <ReportsPage /> },
+      { path: '*',         element: <NotFoundPage /> },
+    ],
+  },
+]);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+export default function App() {
+  return <RouterProvider router={router} />;
 }
-
-export default App
