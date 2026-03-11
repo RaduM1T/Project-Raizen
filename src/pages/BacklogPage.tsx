@@ -13,6 +13,11 @@ import { WorkItemForm } from '@/components/workItem/WorkItemForm';
 import { useWorkItemStore, selectBacklogItems } from '@/stores/workItemStore';
 import { useUIStore } from '@/stores/uiStore';
 import { useUserStore } from '@/stores/userStore';
+import { useSprintStore } from '@/stores/sprintStore';
+import {
+  DropdownMenuRoot, DropdownMenuTrigger, DropdownMenuContent,
+  DropdownMenuItem, DropdownMenuLabel,
+} from '@/components/ui/DropdownMenu';
 
 export function BacklogPage() {
   const [selectedItem, setSelectedItem] = useState<WorkItem | null>(null);
@@ -20,8 +25,10 @@ export function BacklogPage() {
   const [dragFromIdx, setDragFromIdx] = useState<number | null>(null);
   const { backlogFilters } = useUIStore();
   const store = useWorkItemStore();
-  const { addItem, reorderBacklog, reorderBacklogByIndex } = store;
+  const { addItem, reorderBacklog, reorderBacklogByIndex, moveToSprint } = store;
   const currentUserId = useUserStore((s) => s.currentUserId);
+  const { sprints } = useSprintStore();
+  const assignableSprints = Object.values(sprints).filter((s) => s.state !== 'completed');
 
   const allBacklog = selectBacklogItems(store);
 
@@ -69,26 +76,51 @@ export function BacklogPage() {
       <div className="flex-1 overflow-auto flex flex-col">
         <div className="flex-1">
           {filtered.map((item, idx) => (
-            <WorkItemRow
-              key={item.id}
-              item={item}
-              index={idx}
-              showReorder={!backlogFilters.type && !backlogFilters.priority && !backlogFilters.assigneeId}
-              onMoveUp={idx > 0 ? () => reorderBacklog(item.id, 'up') : undefined}
-              onMoveDown={idx < filtered.length - 1 ? () => reorderBacklog(item.id, 'down') : undefined}
-              onClick={() => setSelectedItem(item)}
-              dragProps={{
-                draggable: true,
-                onDragStart: () => setDragFromIdx(idx),
-                onDragOver: (e: React.DragEvent) => e.preventDefault(),
-                onDrop: () => {
-                  if (dragFromIdx !== null && dragFromIdx !== idx) {
-                    reorderBacklogByIndex(dragFromIdx, idx);
-                    setDragFromIdx(null);
-                  }
-                },
-              }}
-            />
+            <div key={item.id} className="flex items-center group">
+              <div className="flex-1 min-w-0">
+                <WorkItemRow
+                  item={item}
+                  index={idx}
+                  showReorder={!backlogFilters.type && !backlogFilters.priority && !backlogFilters.assigneeId}
+                  onMoveUp={idx > 0 ? () => reorderBacklog(item.id, 'up') : undefined}
+                  onMoveDown={idx < filtered.length - 1 ? () => reorderBacklog(item.id, 'down') : undefined}
+                  onClick={() => setSelectedItem(item)}
+                  dragProps={{
+                    draggable: true,
+                    onDragStart: () => setDragFromIdx(idx),
+                    onDragOver: (e: React.DragEvent) => e.preventDefault(),
+                    onDrop: () => {
+                      if (dragFromIdx !== null && dragFromIdx !== idx) {
+                        reorderBacklogByIndex(dragFromIdx, idx);
+                        setDragFromIdx(null);
+                      }
+                    },
+                  }}
+                />
+              </div>
+              {assignableSprints.length > 0 && (
+                <DropdownMenuRoot>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      className="mx-2 shrink-0 opacity-0 group-hover:opacity-100"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      →
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>Add to sprint</DropdownMenuLabel>
+                    {assignableSprints.map((sprint) => (
+                      <DropdownMenuItem key={sprint.id} onSelect={() => moveToSprint([item.id], sprint.id)}>
+                        {sprint.name}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenuRoot>
+              )}
+            </div>
           ))}
           {filtered.length === 0 && (
             <div className="flex items-center justify-center py-16">

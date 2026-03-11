@@ -10,6 +10,7 @@ import { TabsRoot, TabsList, TabsTrigger, TabsContent } from '@/components/ui/Ta
 import {
   DialogRoot, DialogContent, DialogHeader, DialogTitle, DialogBody,
 } from '@/components/ui/Dialog';
+import { SelectRoot, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/Select';
 import { useSprintStore } from '@/stores/sprintStore';
 import { useWorkItemStore, selectSprintItems } from '@/stores/workItemStore';
 
@@ -24,6 +25,10 @@ export function SprintPage() {
   );
 
   const activeSprint = sortedSprints.find((s) => s.state === 'active');
+  const plannable = sortedSprints.filter((s) => s.state !== 'completed');
+  const [planSprintId, setPlanSprintId] = useState<string | null>(
+    activeSprint?.id ?? plannable[0]?.id ?? null
+  );
 
   return (
     <div className="h-full flex flex-col">
@@ -39,8 +44,8 @@ export function SprintPage() {
         <TabsRoot defaultValue="list">
           <TabsList className="mb-6">
             <TabsTrigger value="list">Sprint List</TabsTrigger>
-            <TabsTrigger value="planning" disabled={!activeSprint}>
-              Planning {activeSprint ? `— ${activeSprint.name}` : '(no active sprint)'}
+            <TabsTrigger value="planning" disabled={plannable.length === 0}>
+              Planning
             </TabsTrigger>
           </TabsList>
 
@@ -60,11 +65,39 @@ export function SprintPage() {
           </TabsContent>
 
           <TabsContent value="planning">
-            {activeSprint ? (
-              <SprintPlanningPanel sprint={activeSprint} onItemClick={setSelectedItem} />
+            {plannable.length > 0 ? (
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <span className="text-sm text-[--color-text-muted] shrink-0">Planning for:</span>
+                  <SelectRoot
+                    value={planSprintId ?? ''}
+                    onValueChange={(v) => setPlanSprintId(v)}
+                  >
+                    <SelectTrigger className="w-56">
+                      <SelectValue placeholder="Select sprint" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {plannable.map((s) => (
+                        <SelectItem key={s.id} value={s.id}>
+                          {s.name}
+                          {s.state === 'active' && (
+                            <span className="ml-2 text-xs text-[--color-accent]">(active)</span>
+                          )}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </SelectRoot>
+                </div>
+                {planSprintId && (
+                  <SprintPlanningPanel
+                    sprint={plannable.find((s) => s.id === planSprintId)!}
+                    onItemClick={setSelectedItem}
+                  />
+                )}
+              </div>
             ) : (
               <p className="text-sm text-[--color-text-muted] text-center py-8">
-                Activate a sprint to use the planning panel.
+                No active or planning sprints found.
               </p>
             )}
           </TabsContent>
