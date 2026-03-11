@@ -37,7 +37,7 @@ export function Sidebar() {
               cn(
                 'flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors mb-0.5',
                 isActive
-                  ? 'bg-[--color-accent]/15 text-[--color-accent]'
+                  ? 'bg-[--color-accent-subtle] text-[--color-accent-text] font-medium'
                   : 'text-[--color-text-muted] hover:bg-[--color-bg-elevated] hover:text-[--color-text-primary]'
               )
             }

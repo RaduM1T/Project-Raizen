@@ -1,32 +1,52 @@
 @import "tailwindcss";
 
+/*
+  Radix Colors light palette reference:
+  Slate  → neutrals (bg, border, text)
+  Violet → accent / primary actions
+  Blue, Amber, Green, Red, Orange, Cyan → semantic status / priority / type
+*/
+
 @theme {
-  --color-bg-base: #0f1117;
-  --color-bg-surface: #1a1d27;
-  --color-bg-elevated: #22263a;
-  --color-border: #2e3347;
-  --color-text-primary: #e2e8f0;
-  --color-text-muted: #94a3b8;
-  --color-accent: #6366f1;
-  --color-accent-hover: #4f46e5;
+  /* ── Backgrounds (Slate light, steps 1–3) ── */
+  --color-bg-base:     #fcfcfd; /* slate-1 */
+  --color-bg-surface:  #ffffff; /* white   */
+  --color-bg-elevated: #f9f9fb; /* slate-2 */
 
-  --color-status-backlog: #475569;
-  --color-status-todo: #3b82f6;
-  --color-status-in-progress: #f59e0b;
-  --color-status-in-review: #8b5cf6;
-  --color-status-testing: #06b6d4;
-  --color-status-done: #22c55e;
+  /* ── Borders (Slate light, steps 6–7) ── */
+  --color-border:        #d9d9e0; /* slate-6 */
+  --color-border-subtle: #e0e1e6; /* slate-5 */
 
-  --color-priority-critical: #ef4444;
-  --color-priority-high: #f97316;
-  --color-priority-medium: #eab308;
-  --color-priority-low: #94a3b8;
+  /* ── Text (Slate light, steps 11–12) ── */
+  --color-text-primary: #1c2024; /* slate-12 */
+  --color-text-muted:   #60646c; /* slate-11 */
 
-  --color-type-epic: #8b5cf6;
-  --color-type-feature: #3b82f6;
-  --color-type-story: #22c55e;
-  --color-type-task: #06b6d4;
-  --color-type-bug: #ef4444;
+  /* ── Accent / Primary (Violet light, steps 9–11) ── */
+  --color-accent:        #6e56cf; /* violet-9  */
+  --color-accent-hover:  #654dc4; /* violet-10 */
+  --color-accent-subtle: #f4f0fe; /* violet-3  — tinted bg for active states */
+  --color-accent-text:   #6550b9; /* violet-11 — accent text on light bg */
+
+  /* ── Status colors (step 9 = perceptually uniform solid) ── */
+  --color-status-backlog:     #8b8d98; /* slate-9  */
+  --color-status-todo:        #0090ff; /* blue-9   */
+  --color-status-in-progress: #f59e0b; /* amber — more readable on light */
+  --color-status-in-review:   #6e56cf; /* violet-9 */
+  --color-status-testing:     #00a2c7; /* cyan-9   */
+  --color-status-done:        #30a46c; /* green-9  */
+
+  /* ── Priority colors ── */
+  --color-priority-critical: #e5484d; /* red-9    */
+  --color-priority-high:     #f76b15; /* orange-9 */
+  --color-priority-medium:   #d97706; /* amber — darker for light bg readability */
+  --color-priority-low:      #8b8d98; /* slate-9  */
+
+  /* ── Work item type colors ── */
+  --color-type-epic:    #6e56cf; /* violet-9 */
+  --color-type-feature: #0090ff; /* blue-9   */
+  --color-type-story:   #30a46c; /* green-9  */
+  --color-type-task:    #00a2c7; /* cyan-9   */
+  --color-type-bug:     #e5484d; /* red-9    */
 }
 
 * {

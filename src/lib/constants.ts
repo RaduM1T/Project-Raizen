@@ -1,27 +1,27 @@
 import type { Status, Priority, WorkItemType } from '@/types';
 
 export const STATUS_CONFIG: Record<Status, { label: string; color: string; bgColor: string }> = {
-  backlog:     { label: 'Backlog',     color: '#475569', bgColor: 'rgba(71,85,105,0.15)' },
-  todo:        { label: 'To Do',       color: '#3b82f6', bgColor: 'rgba(59,130,246,0.15)' },
-  in_progress: { label: 'In Progress', color: '#f59e0b', bgColor: 'rgba(245,158,11,0.15)' },
-  in_review:   { label: 'In Review',   color: '#8b5cf6', bgColor: 'rgba(139,92,246,0.15)' },
-  testing:     { label: 'Testing',     color: '#06b6d4', bgColor: 'rgba(6,182,212,0.15)' },
-  done:        { label: 'Done',        color: '#22c55e', bgColor: 'rgba(34,197,94,0.15)' },
+  backlog:     { label: 'Backlog',     color: 'var(--color-status-backlog)',     bgColor: 'color-mix(in srgb, var(--color-status-backlog) 15%, transparent)' },
+  todo:        { label: 'To Do',       color: 'var(--color-status-todo)',        bgColor: 'color-mix(in srgb, var(--color-status-todo) 15%, transparent)' },
+  in_progress: { label: 'In Progress', color: 'var(--color-status-in-progress)', bgColor: 'color-mix(in srgb, var(--color-status-in-progress) 15%, transparent)' },
+  in_review:   { label: 'In Review',   color: 'var(--color-status-in-review)',   bgColor: 'color-mix(in srgb, var(--color-status-in-review) 15%, transparent)' },
+  testing:     { label: 'Testing',     color: 'var(--color-status-testing)',     bgColor: 'color-mix(in srgb, var(--color-status-testing) 15%, transparent)' },
+  done:        { label: 'Done',        color: 'var(--color-status-done)',        bgColor: 'color-mix(in srgb, var(--color-status-done) 15%, transparent)' },
 };
 
 export const PRIORITY_CONFIG: Record<Priority, { label: string; color: string }> = {
-  critical: { label: 'Critical', color: '#ef4444' },
-  high:     { label: 'High',     color: '#f97316' },
-  medium:   { label: 'Medium',   color: '#eab308' },
-  low:      { label: 'Low',      color: '#94a3b8' },
+  critical: { label: 'Critical', color: 'var(--color-priority-critical)' },
+  high:     { label: 'High',     color: 'var(--color-priority-high)' },
+  medium:   { label: 'Medium',   color: 'var(--color-priority-medium)' },
+  low:      { label: 'Low',      color: 'var(--color-priority-low)' },
 };
 
 export const TYPE_CONFIG: Record<WorkItemType, { label: string; color: string }> = {
-  epic:    { label: 'Epic',    color: '#8b5cf6' },
-  feature: { label: 'Feature', color: '#3b82f6' },
-  story:   { label: 'Story',   color: '#22c55e' },
-  task:    { label: 'Task',    color: '#06b6d4' },
-  bug:     { label: 'Bug',     color: '#ef4444' },
+  epic:    { label: 'Epic',    color: 'var(--color-type-epic)' },
+  feature: { label: 'Feature', color: 'var(--color-type-feature)' },
+  story:   { label: 'Story',   color: 'var(--color-type-story)' },
+  task:    { label: 'Task',    color: 'var(--color-type-task)' },
+  bug:     { label: 'Bug',     color: 'var(--color-type-bug)' },
 };
 
 export const BOARD_COLUMNS: Status[] = ['todo', 'in_progress', 'in_review', 'testing', 'done'];
