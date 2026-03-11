@@ -26,11 +26,11 @@ export function WorkItemForm({ initial = {}, onSubmit, onCancel, submitLabel = '
   const [type, setType] = useState<WorkItemType>(initial.type ?? 'task');
   const [priority, setPriority] = useState<Priority>(initial.priority ?? 'medium');
   const [status, setStatus] = useState<Status>(initial.status ?? 'backlog');
-  const [assigneeId, setAssigneeId] = useState<string>(initial.assigneeId ?? '');
+  const [assigneeId, setAssigneeId] = useState<string>(initial.assigneeId ?? '__none__');
   const [storyPoints, setStoryPoints] = useState<string>(
     initial.storyPoints != null ? String(initial.storyPoints) : ''
   );
-  const [sprintId, setSprintId] = useState<string>(initial.sprintId ?? '');
+  const [sprintId, setSprintId] = useState<string>(initial.sprintId ?? '__none__');
 
   const users = useUserStore((s) => s.users);
   const sprints = useSprintStore((s) => s.sprints);
@@ -44,9 +44,9 @@ export function WorkItemForm({ initial = {}, onSubmit, onCancel, submitLabel = '
       type,
       priority,
       status,
-      assigneeId: assigneeId || null,
+      assigneeId: assigneeId === '__none__' ? null : assigneeId,
       storyPoints: storyPoints ? Number(storyPoints) : null,
-      sprintId: sprintId || null,
+      sprintId: sprintId === '__none__' ? null : sprintId,
     });
   };
 
@@ -118,7 +118,7 @@ export function WorkItemForm({ initial = {}, onSubmit, onCancel, submitLabel = '
               <SelectValue placeholder="Unassigned" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Unassigned</SelectItem>
+              <SelectItem value="__none__">Unassigned</SelectItem>
               {Object.values(users).map((u) => (
                 <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>
               ))}
@@ -133,7 +133,7 @@ export function WorkItemForm({ initial = {}, onSubmit, onCancel, submitLabel = '
               <SelectValue placeholder="Backlog" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Backlog</SelectItem>
+              <SelectItem value="__none__">Backlog</SelectItem>
               {Object.values(sprints).map((s) => (
                 <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
               ))}
