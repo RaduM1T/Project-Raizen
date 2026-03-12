@@ -19,6 +19,7 @@ interface WorkItemActions {
   reorderBacklogByIndex: (fromIndex: number, toIndex: number) => void;
   addComment: (itemId: string, authorId: string, content: string) => void;
   moveUnfinishedItemsToBacklog: (sprintId: string) => void;
+  clearBacklog: () => void;
 }
 
 function now() { return new Date().toISOString(); }
@@ -154,6 +155,14 @@ export const useWorkItemStore = create<WorkItemState & WorkItemActions>()(
           userId: authorId,
           payload: { preview: content.slice(0, 100) },
           createdAt: now(),
+        });
+      }),
+
+      clearBacklog: () => set((state) => {
+        Object.keys(state.items).forEach((id) => {
+          if (state.items[id].sprintId === null) {
+            delete state.items[id];
+          }
         });
       }),
 

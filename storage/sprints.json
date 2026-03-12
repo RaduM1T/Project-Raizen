@@ -1,0 +1,14 @@
+{
+  "sprints": {
+    "sprint-1": {
+      "id": "sprint-1",
+      "name": "Sprint 1 — Backend Foundation",
+      "goal": "Stand up the Express server, MongoDB Atlas connection, all data models, full REST API, and the frontend API client module.",
+      "state": "planning",
+      "startDate": "2026-03-16",
+      "endDate": "2026-03-27",
+      "createdAt": "2026-03-12T09:00:00Z"
+    }
+  },
+  "activeSprintId": null
+}

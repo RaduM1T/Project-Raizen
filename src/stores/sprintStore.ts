@@ -21,7 +21,7 @@ export const useSprintStore = create<SprintStoreState & SprintActions>()(
   persist(
     immer((set) => ({
       sprints: mockSprints,
-      activeSprintId: 'sprint-2',
+      activeSprintId: null,
 
       createSprint: (data) => {
         const id = `sprint-${Date.now()}`;

@@ -1,9 +1,8 @@
 import type { WorkItem } from '@/types';
 import { WorkItemTypeIcon } from './WorkItemTypeIcon';
-import { PriorityIcon } from './PriorityIcon';
 import { Avatar } from '@/components/ui/Avatar';
 import { useUserStore } from '@/stores/userStore';
-import { PRIORITY_CONFIG } from '@/lib/constants';
+import { TYPE_CONFIG } from '@/lib/constants';
 import { cn } from '@/lib/cn';
 import { useUIStore } from '@/stores/uiStore';
 
@@ -12,11 +11,17 @@ interface WorkItemCardProps {
   onClick: () => void;
 }
 
+function getItemKey(id: string): string {
+  return `RZN-${id.replace('item-', '')}`;
+}
+
 export function WorkItemCard({ item, onClick }: WorkItemCardProps) {
   const users = useUserStore((s) => s.users);
   const setDraggedItemId = useUIStore((s) => s.setDraggedItemId);
   const assignee = item.assigneeId ? users[item.assigneeId] : null;
-  const priorityColor = PRIORITY_CONFIG[item.priority].color;
+  const typeColor = TYPE_CONFIG[item.type].color;
+  const typeLabel = TYPE_CONFIG[item.type].label.toUpperCase();
+  const isDone = item.status === 'done';
 
   return (
     <div
@@ -24,32 +29,45 @@ export function WorkItemCard({ item, onClick }: WorkItemCardProps) {
       onDragStart={() => setDraggedItemId(item.id)}
       onDragEnd={() => setDraggedItemId(null)}
       onClick={onClick}
-      className={cn(
-        'group relative rounded-lg border bg-[--color-bg-surface] p-3 cursor-pointer',
-        'hover:border-[--color-accent]/50 hover:shadow-md transition-all',
-        'border-[--color-border]'
-      )}
-      style={{ borderLeftColor: priorityColor, borderLeftWidth: 3 }}
+      className="rounded-md border border-[--color-border] bg-white p-3 cursor-pointer hover:shadow-md transition-shadow"
     >
-      {/* Type + Title */}
-      <div className="flex items-start gap-2 mb-2">
-        <div className="mt-0.5 shrink-0">
-          <WorkItemTypeIcon type={item.type} />
-        </div>
-        <p className="text-sm text-[--color-text-primary] leading-snug line-clamp-2 flex-1">
-          {item.title}
-        </p>
+      {/* Title */}
+      <p className="text-sm text-[--color-text-primary] leading-snug mb-2.5 line-clamp-2">
+        {item.title}
+      </p>
+
+      {/* Type badge + story points */}
+      <div className="flex items-center gap-1.5 mb-2.5">
+        <span
+          className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded"
+          style={{
+            backgroundColor: `color-mix(in srgb, ${typeColor} 15%, white)`,
+            color: typeColor,
+          }}
+        >
+          {typeLabel}
+        </span>
+        {item.storyPoints != null && (
+          <span className="text-[10px] text-[--color-text-muted] bg-[--color-bg-elevated] rounded px-1.5 py-0.5">
+            {item.storyPoints} pts
+          </span>
+        )}
       </div>
 
-      {/* Footer */}
-      <div className="flex items-center justify-between mt-1">
+      {/* Footer: icon + key on left, avatar on right */}
+      <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
-          <PriorityIcon priority={item.priority} size={12} />
-          {item.storyPoints != null && (
-            <span className="text-xs text-[--color-text-muted] bg-[--color-bg-elevated] rounded px-1.5 py-0.5">
-              {item.storyPoints}
-            </span>
+          {isDone ? (
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1" y="1" width="12" height="12" rx="2" fill="#30a46c"/>
+              <path d="M4.5 7l2 2L9.5 5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          ) : (
+            <WorkItemTypeIcon type={item.type} size={14} />
           )}
+          <span className={cn('text-xs text-[--color-text-muted]', isDone && 'line-through')}>
+            {getItemKey(item.id)}
+          </span>
         </div>
         {assignee && (
           <Avatar name={assignee.name} color={assignee.color} size="sm" />

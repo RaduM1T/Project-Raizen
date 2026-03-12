@@ -1,0 +1,441 @@
+{
+  "items": {
+    "epic-mongo-1": {
+      "id": "epic-mongo-1",
+      "type": "epic",
+      "title": "Backend Foundation",
+      "description": "Set up Express + Node.js server, MongoDB Atlas connection, and dev tooling.",
+      "priority": "high",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": null,
+      "sprintId": null,
+      "storyPoints": null,
+      "tags": [
+        "backend",
+        "infra"
+      ],
+      "order": 1000,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "epic-mongo-2": {
+      "id": "epic-mongo-2",
+      "type": "epic",
+      "title": "Data Models",
+      "description": "Define Mongoose schemas for WorkItem, Sprint, and User that mirror the TypeScript types.",
+      "priority": "high",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": null,
+      "sprintId": null,
+      "storyPoints": null,
+      "tags": [
+        "backend",
+        "database"
+      ],
+      "order": 2000,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "epic-mongo-3": {
+      "id": "epic-mongo-3",
+      "type": "epic",
+      "title": "REST API Endpoints",
+      "description": "Full CRUD endpoints for work items, sprints, and users plus dedicated action endpoints.",
+      "priority": "high",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": null,
+      "sprintId": null,
+      "storyPoints": null,
+      "tags": [
+        "backend",
+        "api"
+      ],
+      "order": 3000,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "epic-mongo-4": {
+      "id": "epic-mongo-4",
+      "type": "epic",
+      "title": "Frontend Integration",
+      "description": "Wire Zustand stores to the API, replacing mock data and localStorage with MongoDB-backed calls.",
+      "priority": "high",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": null,
+      "sprintId": null,
+      "storyPoints": null,
+      "tags": [
+        "frontend",
+        "api"
+      ],
+      "order": 4000,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "epic-mongo-5": {
+      "id": "epic-mongo-5",
+      "type": "epic",
+      "title": "File System Sync Removal",
+      "description": "Remove the File System Access API layer once MongoDB is the source of truth.",
+      "priority": "medium",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": null,
+      "sprintId": null,
+      "storyPoints": null,
+      "tags": [
+        "cleanup"
+      ],
+      "order": 5000,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "epic-mongo-6": {
+      "id": "epic-mongo-6",
+      "type": "epic",
+      "title": "Deployment & Config",
+      "description": "Environment variable setup, .env documentation, and deployment configuration for server and client.",
+      "priority": "medium",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": null,
+      "sprintId": null,
+      "storyPoints": null,
+      "tags": [
+        "infra",
+        "deployment"
+      ],
+      "order": 6000,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "story-1-1": {
+      "id": "story-1-1",
+      "type": "story",
+      "title": "US-1.1 — Express + Node.js server scaffold",
+      "description": "Set up a server/ directory with Express so the React app has a REST API to talk to.\n\nAcceptance Criteria:\n- A server/ directory exists at the project root, separate from src/\n- server/index.ts is the entry point and starts an HTTP server on a configurable PORT (default 3001)\n- Express is installed with TypeScript support (@types/express); server has its own tsconfig.json targeting Node\n- A GET /api/health endpoint returns { status: 'ok', timestamp: <ISO string> } with HTTP 200\n- Express JSON body parsing middleware is configured globally\n- CORS is configured to allow requests from the Vite dev origin (localhost:5173) in development\n- Unhandled errors are caught by a global Express error handler that returns { error: message } with HTTP 500\n- The server can be started independently with: npx ts-node server/index.ts (or tsx for ESM)",
+      "priority": "high",
+      "status": "todo",
+      "assigneeId": "user-1",
+      "parentId": "epic-mongo-1",
+      "sprintId": "sprint-1",
+      "storyPoints": 3,
+      "tags": [
+        "backend"
+      ],
+      "order": 1100,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-1-2": {
+      "id": "story-1-2",
+      "type": "story",
+      "title": "US-1.2 — MongoDB Atlas connection via .env",
+      "description": "Connect to MongoDB Atlas using mongoose with credentials loaded from .env so they are never hardcoded.\n\nAcceptance Criteria:\n- mongoose is installed and the connection is established in server/db.ts, imported by server/index.ts\n- MONGODB_URI is read exclusively from process.env — no connection string appears in source code\n- .env is listed in .gitignore; committing it must be impossible\n- On successful connection, the server logs: 'MongoDB connected' with the host name (not the full URI)\n- If the connection fails at startup, the process exits with code 1 and logs the error clearly\n- Mongoose connection uses the useNewUrlParser and useUnifiedTopology options (or their equivalents for the installed version)\n- A dropped/lost connection triggers a reconnect attempt with exponential backoff; the server does not crash silently\n- GET /api/health includes a db field: 'connected' | 'disconnected' reflecting live connection state",
+      "priority": "high",
+      "status": "todo",
+      "assigneeId": "user-1",
+      "parentId": "epic-mongo-1",
+      "sprintId": "sprint-1",
+      "storyPoints": 2,
+      "tags": [
+        "backend",
+        "database"
+      ],
+      "order": 1200,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-1-3": {
+      "id": "story-1-3",
+      "type": "story",
+      "title": "US-1.3 — Concurrent dev server (Vite + Express)",
+      "description": "Use the concurrently package so a single command starts both the Vite dev server and the Express server.\n\nAcceptance Criteria:\n- concurrently is installed as a dev dependency\n- npm run dev starts both Vite (port 5173) and the Express server (port 3001) in a single terminal with colour-coded prefixed output ([client] / [server])\n- Either process crashing does not silently kill the other — concurrently is configured with --kill-others-on-fail\n- npm run dev:server starts only the Express server (for backend-only work)\n- npm run dev:client starts only Vite (for frontend-only work)\n- The Express server uses tsx --watch (or nodemon) so it hot-reloads on file changes in server/\n- package.json scripts are updated; no manual multi-tab setup is required to develop",
+      "priority": "medium",
+      "status": "todo",
+      "assigneeId": "user-2",
+      "parentId": "epic-mongo-1",
+      "sprintId": "sprint-1",
+      "storyPoints": 1,
+      "tags": [
+        "dx",
+        "tooling"
+      ],
+      "order": 1300,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-2-1": {
+      "id": "story-2-1",
+      "type": "story",
+      "title": "US-2.1 — Mongoose schemas for WorkItem, Sprint, User",
+      "description": "Define schemas that mirror the existing TypeScript types to avoid any frontend/backend mismatch.\n\nAcceptance Criteria:\n- Schemas live in server/models/ with one file per model: WorkItem.ts, Sprint.ts, User.ts\n- WorkItem schema enforces: id (String, required, unique), type (enum: epic|story|feature|task|bug), title (String, required, maxlength 255), description (String, default ''), priority (enum: critical|high|medium|low), status (enum: backlog|todo|in_progress|in_review|testing|done), assigneeId (String, nullable), parentId (String, nullable), sprintId (String, nullable), storyPoints (Number, nullable), tags ([String], default []), order (Number, required), comments (array of sub-documents with id/authorId/content/createdAt), createdAt and updatedAt (managed by Mongoose timestamps option)\n- Sprint schema enforces: id (String, required, unique), name (String, required), goal (String, default ''), state (enum: planning|active|completed), startDate (String), endDate (String), createdAt (managed by Mongoose)\n- User schema enforces: id (String, required, unique), name (String, required), email (String, required, unique, lowercase), color (String, required)\n- All schemas use { timestamps: true } where applicable so updatedAt is auto-managed\n- Each schema has a corresponding exported TypeScript interface that exactly matches the frontend type in src/types/ — no field divergence allowed\n- All enum fields reject invalid values at the database level (Mongoose enum validator)\n- Required fields failing validation return a 400 with a structured error listing the offending fields",
+      "priority": "high",
+      "status": "todo",
+      "assigneeId": "user-1",
+      "parentId": "epic-mongo-2",
+      "sprintId": "sprint-1",
+      "storyPoints": 3,
+      "tags": [
+        "backend",
+        "database"
+      ],
+      "order": 2100,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-2-2": {
+      "id": "story-2-2",
+      "type": "story",
+      "title": "US-2.2 — Map MongoDB _id to id transparently",
+      "description": "Configure Mongoose toJSON transform so _id is exposed as id and __v is stripped, keeping the frontend data shape unchanged.\n\nAcceptance Criteria:\n- A shared toJSON transform is defined once in server/models/baseSchema.ts and applied to all schemas — no duplication\n- The transform renames _id to id and deletes __v from every serialised document\n- The id field in API responses is a plain string, not an ObjectId object\n- Nested sub-documents (e.g. comments inside WorkItem) also have their _id mapped to id\n- No response from any API endpoint contains a raw _id or __v field\n- The frontend TypeScript types in src/types/ require zero changes after this story is complete — the shape is identical to what the stores already expect\n- A unit test (or manual Postman verification documented in the PR) confirms the transform is applied on GET /api/items and GET /api/sprints",
+      "priority": "medium",
+      "status": "todo",
+      "assigneeId": "user-2",
+      "parentId": "epic-mongo-2",
+      "sprintId": "sprint-1",
+      "storyPoints": 1,
+      "tags": [
+        "backend",
+        "database"
+      ],
+      "order": 2200,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-3-1": {
+      "id": "story-3-1",
+      "type": "story",
+      "title": "US-3.1 — Work items CRUD endpoints",
+      "description": "Implement GET/POST /api/items and GET/PATCH/DELETE /api/items/:id for full work item management.\n\nAcceptance Criteria:\n- GET /api/items returns all work items as an array, sorted by order ascending; supports optional query params ?sprintId= and ?status= for server-side filtering\n- POST /api/items creates a new work item; id is generated server-side (nanoid or crypto.randomUUID); createdAt and updatedAt are set automatically; returns the created document with HTTP 201\n- GET /api/items/:id returns a single item or HTTP 404 with { error: 'Not found' } if missing\n- PATCH /api/items/:id accepts a partial body and merges it into the document; updatedAt is always refreshed; returns the updated document\n- DELETE /api/items/:id deletes the item and sets parentId to null on all its children in the same operation; returns HTTP 204 with no body\n- All routes validate that required fields are present on POST and return HTTP 400 with field-level error details on failure\n- Routes are defined in server/routes/items.ts and mounted on the Express app under /api/items\n- Mongoose errors (CastError for bad IDs, ValidationError) are caught and returned as structured 400/404 responses, not 500s",
+      "priority": "high",
+      "status": "todo",
+      "assigneeId": "user-1",
+      "parentId": "epic-mongo-3",
+      "sprintId": "sprint-1",
+      "storyPoints": 5,
+      "tags": [
+        "backend",
+        "api"
+      ],
+      "order": 3100,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-3-2": {
+      "id": "story-3-2",
+      "type": "story",
+      "title": "US-3.2 — Sprints CRUD endpoints",
+      "description": "Implement GET/POST /api/sprints and GET/PATCH/DELETE /api/sprints/:id.\n\nAcceptance Criteria:\n- GET /api/sprints returns all sprints as an array sorted by createdAt ascending\n- POST /api/sprints creates a sprint; id is generated server-side; state defaults to 'planning'; returns HTTP 201 with the created document\n- GET /api/sprints/:id returns a single sprint or HTTP 404\n- PATCH /api/sprints/:id accepts partial updates; business rule: a sprint in 'completed' state cannot be moved back to 'active' or 'planning' — attempting this returns HTTP 422 with a descriptive error message\n- DELETE /api/sprints/:id only allows deletion of sprints in 'planning' state; attempting to delete an 'active' or 'completed' sprint returns HTTP 422; on success all work items with that sprintId have their sprintId set to null and status set to 'backlog' atomically\n- A dedicated PATCH /api/sprints/:id/activate endpoint sets the target sprint to 'active' and demotes any currently active sprint back to 'planning' in a single atomic operation\n- A dedicated PATCH /api/sprints/:id/complete endpoint sets the sprint to 'completed' and moves all non-done items to backlog (sprintId: null, status: 'backlog') atomically\n- Routes live in server/routes/sprints.ts and are mounted under /api/sprints",
+      "priority": "high",
+      "status": "todo",
+      "assigneeId": "user-1",
+      "parentId": "epic-mongo-3",
+      "sprintId": "sprint-1",
+      "storyPoints": 3,
+      "tags": [
+        "backend",
+        "api"
+      ],
+      "order": 3200,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-3-3": {
+      "id": "story-3-3",
+      "type": "story",
+      "title": "US-3.3 — Users GET endpoint",
+      "description": "Implement GET /api/users so the frontend can load team members from the database.\n\nAcceptance Criteria:\n- GET /api/users returns all users as an array sorted by name ascending\n- GET /api/users/:id returns a single user or HTTP 404\n- User documents never include a password field or any sensitive credential in the response, even if such a field is added to the schema in the future (explicit field projection on the query)\n- The endpoint is read-only for now — no POST/PATCH/DELETE is implemented; attempting those methods returns HTTP 405 Method Not Allowed\n- An initial seed script (server/seed.ts) inserts the 5 existing mock users into MongoDB if the users collection is empty, so the app has data on first run without manual setup\n- Routes live in server/routes/users.ts and are mounted under /api/users",
+      "priority": "medium",
+      "status": "todo",
+      "assigneeId": "user-2",
+      "parentId": "epic-mongo-3",
+      "sprintId": "sprint-1",
+      "storyPoints": 1,
+      "tags": [
+        "backend",
+        "api"
+      ],
+      "order": 3300,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-3-4": {
+      "id": "story-3-4",
+      "type": "story",
+      "title": "US-3.4 — Dedicated action endpoints (status, move-to-sprint)",
+      "description": "Implement PATCH /api/items/:id/status and PATCH /api/items/move-to-sprint as atomic operations.\n\nAcceptance Criteria:\n- PATCH /api/items/:id/status accepts { status: string } in the body; validates that status is one of the allowed enum values and returns HTTP 400 if not; updates the item and returns the full updated document\n- PATCH /api/items/move-to-sprint accepts { ids: string[], sprintId: string | null } in the body; updates all matched items in a single bulkWrite operation — not in a loop; sets sprintId and adjusts status to 'todo' (if moving into a sprint) or 'backlog' (if removing from sprint)\n- Both endpoints record an activityEvent as part of the same operation: status changes log { type: 'status_changed', from, to }; sprint moves log { type: 'moved_to_sprint', sprintId }\n- PATCH /api/items/move-to-sprint returns { updated: number } indicating how many documents were affected\n- If any id in the move-to-sprint list does not exist the endpoint still completes for the valid ids and returns { updated: number, notFound: string[] }\n- Both endpoints return HTTP 404 if a single targeted item does not exist\n- These are distinct routes from the generic PATCH /api/items/:id to keep business logic explicit and auditable",
+      "priority": "medium",
+      "status": "todo",
+      "assigneeId": "user-2",
+      "parentId": "epic-mongo-3",
+      "sprintId": "sprint-1",
+      "storyPoints": 2,
+      "tags": [
+        "backend",
+        "api"
+      ],
+      "order": 3400,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-4-1": {
+      "id": "story-4-1",
+      "type": "story",
+      "title": "US-4.1 — Centralised api.ts client module",
+      "description": "Build a fetch wrapper with base URL and error handling so API calls are not scattered across stores.\n\nAcceptance Criteria:\n- A single src/lib/api.ts module exports typed helper functions: get<T>, post<T>, patch<T>, del for all HTTP verbs used by the app\n- Base URL is read from import.meta.env.VITE_API_URL with a fallback of http://localhost:3001 so no URL is hardcoded in store files\n- All helpers throw a typed ApiError (with status: number and message: string) on non-2xx responses, parsed from the server's { error: string } response body\n- Request and response bodies are typed with generics — callers get full TypeScript inference with no casts needed\n- A global request timeout of 10 seconds is enforced via AbortController; timed-out requests throw a distinct TimeoutError\n- No store file imports fetch directly — all network calls go through api.ts\n- The module is pure (no side effects on import) and easily mockable in future tests",
+      "priority": "high",
+      "status": "todo",
+      "assigneeId": "user-2",
+      "parentId": "epic-mongo-4",
+      "sprintId": "sprint-1",
+      "storyPoints": 2,
+      "tags": [
+        "frontend"
+      ],
+      "order": 4100,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T10:00:00Z"
+    },
+    "story-4-2": {
+      "id": "story-4-2",
+      "type": "story",
+      "title": "US-4.2 — Load initial data from API on app start",
+      "description": "Replace mockData.ts initialisation in Zustand stores with API fetches so the app always reflects MongoDB.\n\nAcceptance Criteria:\n- On app start, workItemStore fetches GET /api/items and sprintStore fetches GET /api/sprints and userStore fetches GET /api/users in parallel (Promise.all)\n- The Zustand persist middleware is removed from workItemStore and sprintStore — MongoDB is the sole source of truth; localStorage is no longer used for data\n- mockData.ts is no longer imported by any store; it may be retained as a reference but is not part of the runtime\n- Each store exposes an isLoading: boolean and error: string | null field that reflect the fetch lifecycle\n- The AppShell renders a full-screen loading state while isLoading is true for any of the three stores\n- If the initial fetch fails, a visible error banner is shown with a Retry button that re-triggers the fetch\n- After a successful load, the UI renders identically to how it did with mock data — no visual regressions",
+      "priority": "high",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": "epic-mongo-4",
+      "sprintId": null,
+      "storyPoints": 5,
+      "tags": [
+        "frontend",
+        "stores"
+      ],
+      "order": 4200,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "story-4-3": {
+      "id": "story-4-3",
+      "type": "story",
+      "title": "US-4.3 — Wire store mutations to API calls",
+      "description": "Update addItem, updateStatus, moveToSprint, etc. to call the API and update local state on success.\n\nAcceptance Criteria:\n- Every store mutation that writes data (addItem, updateItem, deleteItem, updateStatus, moveToSprint, addComment, createSprint, updateSprint, activateSprint, completeSprint, deleteSprint) calls the corresponding API endpoint before updating local Zustand state\n- Optimistic updates are NOT used — local state is only updated after the API call succeeds, to avoid divergence\n- On API failure, local state is left unchanged and the error is surfaced to the UI via the store's error field\n- deleteItem calls DELETE /api/items/:id; on success removes the item and orphans children locally, mirroring the server behaviour\n- completeSprint calls PATCH /api/sprints/:id/complete; the server handles moving unfinished items — the frontend refreshes sprint and item state from the response\n- All mutations clear the store's error field before making a new request and set it on failure\n- The fsSync file-write subscriptions are disconnected from the stores (preparatory to Epic 5) so mutations no longer trigger JSON file writes",
+      "priority": "high",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": "epic-mongo-4",
+      "sprintId": null,
+      "storyPoints": 8,
+      "tags": [
+        "frontend",
+        "stores"
+      ],
+      "order": 4300,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "story-4-4": {
+      "id": "story-4-4",
+      "type": "story",
+      "title": "US-4.4 — Loading and error states in stores",
+      "description": "Add loading and error state fields to stores so the UI can show spinners and error messages during API calls.\n\nAcceptance Criteria:\n- workItemStore and sprintStore each expose: isLoading: boolean (true during any in-flight request) and error: string | null (set on failure, cleared on next request)\n- Mutation actions (addItem, updateStatus, etc.) set isLoading: true before the API call and false on completion (success or failure)\n- Components that trigger mutations disable their submit/action buttons while isLoading is true to prevent double-submission\n- A shared ErrorBanner component renders the store error string with a dismiss button; dismissing sets error to null\n- Errors from the API (ApiError) are displayed with the server's message string, not a generic fallback, so the user gets actionable feedback\n- Network/timeout errors display a user-friendly message: 'Could not reach the server. Please check your connection.'\n- Loading and error states are independent per store — a failing sprint operation does not block work item interactions",
+      "priority": "medium",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": "epic-mongo-4",
+      "sprintId": null,
+      "storyPoints": 3,
+      "tags": [
+        "frontend",
+        "ux"
+      ],
+      "order": 4400,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "story-5-1": {
+      "id": "story-5-1",
+      "type": "story",
+      "title": "US-5.1 — Remove File System Access API layer",
+      "description": "Delete fsStore, fsSync, FolderSetup, and the fs.ts utilities once MongoDB is the source of truth.\n\nAcceptance Criteria:\n- The following files are deleted entirely: src/lib/fs.ts, src/lib/fsSync.ts, src/stores/fsStore.ts, src/components/FolderSetup.tsx\n- AppShell no longer imports or references any of the above; the init useEffect and loadFromDirectory effect are removed\n- The @types/wicg-file-system-access dev dependency is uninstalled and removed from tsconfig.app.json\n- The storage/ directory (local JSON files) is added to .gitignore so any leftover files are not committed\n- npm run build completes with zero TypeScript errors after the removal\n- The app loads and all pages function correctly without any folder-picker prompt or FS-related logic\n- No dead imports or unused variables remain in any file after the cleanup (ESLint passes)",
+      "priority": "low",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": "epic-mongo-5",
+      "sprintId": null,
+      "storyPoints": 2,
+      "tags": [
+        "cleanup"
+      ],
+      "order": 5100,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "story-6-1": {
+      "id": "story-6-1",
+      "type": "story",
+      "title": "US-6.1 — .env.example with required variables",
+      "description": "Document MONGODB_URI and PORT in a .env.example file so setup is self-documenting.\n\nAcceptance Criteria:\n- A .env.example file exists at the project root with all required and optional variables listed, each with a comment explaining its purpose\n- Variables documented: MONGODB_URI (required), PORT (optional, default 3001), NODE_ENV (optional, default development), VITE_API_URL (optional, default http://localhost:3001)\n- .env.example contains placeholder values only (e.g. MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/raizen) — no real credentials ever\n- .env and .env.local are listed in .gitignore; .env.example is explicitly NOT in .gitignore so it is committed\n- The README (or a SETUP.md) references .env.example with a one-liner setup instruction: cp .env.example .env\n- The Express server validates on startup that MONGODB_URI is set and throws a clear error if missing, rather than failing silently later",
+      "priority": "medium",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": "epic-mongo-6",
+      "sprintId": null,
+      "storyPoints": 1,
+      "tags": [
+        "infra",
+        "docs"
+      ],
+      "order": 6100,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    },
+    "story-6-2": {
+      "id": "story-6-2",
+      "type": "story",
+      "title": "US-6.2 — Separate server and client deployment config",
+      "description": "Make Express deployable standalone (Railway/Render) and React deployable separately (Vercel) with a configurable VITE_API_URL.\n\nAcceptance Criteria:\n- A server/package.json (or root-level build:server script) compiles the Express server to dist/server/ via tsc so it can run as plain Node without tsx or ts-node in production\n- npm run start:server runs node dist/server/index.js and is the entry point for Railway/Render deployment\n- The Express server sets appropriate CORS allowed origins from a CORS_ORIGIN env variable so production frontend domains can be whitelisted without code changes\n- The React app reads VITE_API_URL at build time; setting it to the deployed server URL is sufficient to point the frontend at production\n- A vercel.json (or equivalent) is added for the frontend with correct build output directory (dist/) and SPA fallback routing so React Router deep links work after deployment\n- The production build (npm run build) produces no references to localhost in any bundled asset\n- Both services can be deployed and communicate correctly with only environment variable changes — no code modifications required between environments",
+      "priority": "medium",
+      "status": "backlog",
+      "assigneeId": null,
+      "parentId": "epic-mongo-6",
+      "sprintId": null,
+      "storyPoints": 2,
+      "tags": [
+        "infra",
+        "deployment"
+      ],
+      "order": 6200,
+      "comments": [],
+      "createdAt": "2026-03-12T09:00:00Z",
+      "updatedAt": "2026-03-12T09:00:00Z"
+    }
+  },
+  "activityEvents": []
+}

@@ -19,6 +19,7 @@ export function BoardPage() {
     if (boardFilters.sprintId && item.sprintId !== boardFilters.sprintId) return false;
     if (boardFilters.assigneeId && item.assigneeId !== boardFilters.assigneeId) return false;
     if (boardFilters.type && item.type !== boardFilters.type) return false;
+    if (boardFilters.search && !item.title.toLowerCase().includes(boardFilters.search.toLowerCase())) return false;
     return true;
   });
 
